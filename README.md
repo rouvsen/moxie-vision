@@ -89,9 +89,5 @@ deploy one, check its outputs against the current file, then update the pin in `
 
 ## Licence
 
-Public source: https://github.com/rouvsen/moxie-vision (published 2026-12-05). It is this directory without `tools/`
-(the prompt texts are policy and stay private) and with its own Gradle wrapper. When the service code changes, push
-the same change there, so the public source always matches what runs in production.
-
 This service is released under the GNU Affero General Public License v3.0 or later (see `LICENSE`), because it runs
 NudeNet, whose weights are AGPL-3.0. SigLIP2 is Apache-2.0; its notice applies to that model.
