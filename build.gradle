@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.moxie'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // The only runtime dependency: the same ONNX Runtime build moxie-api uses.
+    implementation 'com.microsoft.onnxruntime:onnxruntime:1.32.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.5'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// One self-contained jar (ONNX Runtime's native libraries are inside its own jar).
+tasks.named('jar') {
+    archiveFileName = 'moxie-vision.jar'
+    manifest {
+        attributes 'Main-Class': 'com.moxie.vision.VisionServer'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}
