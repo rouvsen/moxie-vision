@@ -22,6 +22,8 @@ dependencies {
 }
 
 tasks.named('test') {
+    // ONNX Runtime sends usage telemetry to Microsoft unless this is set before it starts.
+    environment 'ORT_DISABLE_TELEMETRY', '1'
     useJUnitPlatform()
 }
 
